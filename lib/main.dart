@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:provider/provider.dart';
 import 'providers/theme_provider.dart';
 import 'utils/theme_data.dart';
-import 'services/notification_service.dart';
 import 'screens/splash_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/home_screen.dart';
@@ -10,17 +10,19 @@ import 'screens/workouts_screen.dart';
 import 'screens/progress_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/settings_screen.dart';
+import 'screens/ai_workout_generator.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  _initializeNotifications();
+  // ELIMINA ESTA LÍNEA: _initializeNotifications();
+  await dotenv.load(fileName: '.env');
   runApp(MyApp());
 }
 
-// Función para inicializar notificaciones
-_initializeNotifications() async {
-  await NotificationService.initialize();
-}
+// ELIMINA ESTA FUNCIÓN COMPLETA:
+// _initializeNotifications() async {
+//   await NotificationService.initialize();
+// }
 
 class MyApp extends StatelessWidget {
   @override
@@ -43,6 +45,7 @@ class MyApp extends StatelessWidget {
               '/progress': (context) => ProgressScreen(),
               '/profile': (context) => ProfileScreen(),
               '/settings': (context) => SettingsScreen(),
+              '/ai_generator': (context) => AIWorkoutGenerator(),
             },
             debugShowCheckedModeBanner: false,
           );

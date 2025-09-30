@@ -13,7 +13,15 @@ class HomeScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: Icon(Icons.notifications),
-            onPressed: () {},
+            onPressed: () {
+              // Notificación temporal
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('Notificaciones - Próximamente'),
+                  backgroundColor: Colors.amber,
+                ),
+              );
+            },
           ),
         ],
       ),
@@ -40,67 +48,79 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             SizedBox(height: 30),
+            
+            // BOTONES DE NAVEGACIÓN - VERSIÓN CORREGIDA
             _buildNavigationCard(
-              '💪 Mis Rutinas',
-              'Gestiona tus entrenamientos',
-              Icons.fitness_center,
-              Colors.amber,
-              () => Navigator.pushNamed(context, '/workouts'),
+              title: '💪 Mis Rutinas',
+              subtitle: 'Gestiona tus entrenamientos',
+              icon: Icons.fitness_center,
+              color: Colors.amber,
+              onTap: () => Navigator.pushNamed(context, '/workouts'),
             ),
+            
             _buildNavigationCard(
-              '📊 Mi Progreso',
-              'Revisa tu evolución',
-              Icons.analytics,
-              Colors.green,
-              () => Navigator.pushNamed(context, '/progress'),
+              title: '📊 Mi Progreso',
+              subtitle: 'Revisa tu evolución',
+              icon: Icons.analytics,
+              color: Colors.green,
+              onTap: () => Navigator.pushNamed(context, '/progress'),
             ),
+            
             _buildNavigationCard(
-              '👤 Mi Perfil',
-              'Actualiza tus datos',
-              Icons.person,
-              Colors.blue,
-              () => Navigator.pushNamed(context, '/profile'),
+              title: '👤 Mi Perfil',
+              subtitle: 'Actualiza tus datos',
+              icon: Icons.person,
+              color: Colors.blue,
+              onTap: () => Navigator.pushNamed(context, '/profile'),
             ),
-            SizedBox(height: 30),
-            Text(
-              'Acciones Rápidas',
-              style: TextStyle(
-                color: Theme.of(context).textTheme.bodyLarge?.color,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: _buildQuickAction(
-                    '📊 Registrar Progreso',
-                    Icons.add_chart,
-                    Colors.green,
-                    () {
-                      // Navegar a registro de progreso
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('¡Vamos a registrar tu progreso! 📈')),
-                      );
-                    },
-                  ),
-                ),
-                SizedBox(width: 10),
-                Expanded(
-                  child: _buildQuickAction(
-                    '⚙️ Ajustes',
-                    Icons.settings,
-                    Colors.blue,
-                    () {
-                      Navigator.pushNamed(context, '/settings');
-                    },
-                  ),
-                ),
-              ],
+
+            // NUEVO BOTÓN IA - VERSIÓN CORREGIDA
+            _buildNavigationCard(
+              title: '🤖 Generador IA',
+              subtitle: 'Crea rutinas personalizadas con IA',
+              icon: Icons.auto_awesome,
+              color: Colors.purple,
+              onTap: () => Navigator.pushNamed(context, '/ai_generator'),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  // MÉTODO CORREGIDO CON PARÁMETROS NOMBRADOS
+  Widget _buildNavigationCard({
+    required String title,
+    required String subtitle,
+    required IconData icon,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return Card(
+      color: Color(0xFF2D2D2D),
+      margin: EdgeInsets.only(bottom: 15),
+      child: ListTile(
+        leading: Container(
+          padding: EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: color.withOpacity(0.2),
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, color: color),
+        ),
+        title: Text(
+          title,
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        subtitle: Text(
+          subtitle,
+          style: TextStyle(color: Colors.grey),
+        ),
+        trailing: Icon(Icons.arrow_forward_ios, color: color),
+        onTap: onTap,
       ),
     );
   }
@@ -168,16 +188,31 @@ class HomeScreen extends StatelessWidget {
               Navigator.pushNamed(context, '/profile');
             },
           ),
+          _buildDrawerItem(
+            Icons.auto_awesome,
+            'Generador IA',
+            () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, '/ai_generator');
+            },
+          ),
           Divider(color: Colors.grey),
           _buildDrawerItem(
             Icons.settings,
             'Configuración',
-            () {},
+            () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, '/settings');
+            },
           ),
           _buildDrawerItem(
             Icons.help,
             'Ayuda',
-            () {},
+            () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text('Centro de ayuda - Próximamente')),
+              );
+            },
           ),
           _buildDrawerItem(
             Icons.exit_to_app,
@@ -185,6 +220,9 @@ class HomeScreen extends StatelessWidget {
             () {
               Navigator.pop(context);
               // Aquí iría la lógica de logout
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text('Sesión cerrada')),
+              );
             },
           ),
         ],
@@ -197,59 +235,6 @@ class HomeScreen extends StatelessWidget {
       leading: Icon(icon, color: Colors.amber),
       title: Text(title, style: TextStyle(color: Colors.white)),
       onTap: onTap,
-    );
-  }
-
-  Widget _buildNavigationCard(String title, String subtitle, IconData icon,
-      Color color, VoidCallback onTap) {
-    return Card(
-      color: Color(0xFF2D2D2D),
-      margin: EdgeInsets.only(bottom: 15),
-      child: ListTile(
-        leading: Container(
-          padding: EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: color.withOpacity(0.2),
-            shape: BoxShape.circle,
-          ),
-          child: Icon(icon, color: color),
-        ),
-        title: Text(
-          title,
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        subtitle: Text(
-          subtitle,
-          style: TextStyle(color: Colors.grey),
-        ),
-        trailing: Icon(Icons.arrow_forward_ios, color: color),
-        onTap: onTap,
-      ),
-    );
-  }
-
-  Widget _buildQuickAction(String title, IconData icon, Color color, VoidCallback onTap) {
-    return ElevatedButton.icon(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Color(0xFF2D2D2D),
-        foregroundColor: color,
-        padding: EdgeInsets.symmetric(vertical: 16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        elevation: 0,
-      ),
-      icon: Icon(icon, color: color),
-      label: Text(
-        title,
-        style: TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.bold,
-        ),
-        textAlign: TextAlign.center,
-      ),
-      onPressed: onTap,
     );
   }
 }
